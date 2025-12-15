@@ -3,25 +3,25 @@
   font-family: "Mint Mono";
   font-weight: normal;
   font-style: normal;
-  src: url(/asset/MintMono-Regular.woff) format("woff");
+  src: url(../asset/MintMono-Regular.woff) format("woff");
 }
 @font-face {
   font-family: "Mint Mono";
   font-weight: bold;
   font-style: normal;
-  src: url(/asset/MintMono-Bold.woff) format("woff");
+  src: url(../asset/MintMono-Bold.woff) format("woff");
 }
 @font-face {
   font-family: "Mint Mono";
   font-weight: normal;
   font-style: italic;
-  src: url(/asset/MintMono-Italic.woff) format("woff");
+  src: url(../asset/MintMono-Italic.woff) format("woff");
 }
 @font-face {
   font-family: "Mint Mono";
   font-weight: bold;
   font-style: italic;
-  src: url(/asset/MintMono-BoldItalic.woff) format("woff");
+  src: url(../asset/MintMono-BoldItalic.woff) format("woff");
 }
 @keyframes cursor-blink {
   0% {
