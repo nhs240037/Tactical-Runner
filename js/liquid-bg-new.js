@@ -23,7 +23,7 @@ const count = 20;
 const radiusRange = [100, 300];
 const speed = 1.5;
 const image = new Image();
-image.src = "../asset/noise.png";
+image.src = "asset/noise.png";
 
 let hue = 0;
 let particles = [];
