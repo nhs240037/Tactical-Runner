@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap");
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: normal;
+  font-style: normal;
+  src: url(/asset/MintMono-Regular.woff) format("woff");
+}
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: bold;
+  font-style: normal;
+  src: url(/asset/MintMono-Bold.woff) format("woff");
+}
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: normal;
+  font-style: italic;
+  src: url(/asset/MintMono-Italic.woff) format("woff");
+}
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: bold;
+  font-style: italic;
+  src: url(/asset/MintMono-BoldItalic.woff) format("woff");
+}
+@keyframes cursor-blink {
+  0% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+html {
+  --mode: dark;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  align-items: center;
+  justify-items: center;
+  background-image: linear-gradient(-50deg, hsl(var(--color), 50%, var(--lightness)), hsl(calc(var(--color) + 90), 50%, var(--lightness)), hsl(calc(var(--color) + 180), 50%, var(--lightness))), url(/asset/noise.png);
+  background-blend-mode: normal;
+}
+body .container {
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  padding: 30px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.2666666667);
+  width: 70vw;
+}
+@media (prefers-color-scheme: dark) {
+  body .container {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body .container {
+    border-color: rgba(0, 0, 0, 0.2666666667);
+  }
+}
+body .container h1 {
+  font-family: "Bowlby One", sans-serif;
+  margin: 0;
+  color: #fff;
+  filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.2));
+  letter-spacing: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  body .container h1 {
+    color: #000;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body .container h1 {
+    filter: none;
+  }
+}
+body .container hr {
+  border: solid 2px;
+  border-color: #fff;
+  filter: drop-shadow(0px 0px 1px rgba(0, 0, 0, 0.2));
+  border-radius: 9999px;
+}
+@media (prefers-color-scheme: dark) {
+  body .container hr {
+    border-color: #000;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body .container hr {
+    filter: none;
+  }
+}
+body .container textarea {
+  width: 100%;
+  min-height: 3em;
+  font-size: 1em;
+  font-family: "Courier New", Courier, monospace;
+}
+body .container .cm-s-tactical {
+  font-family: "Mint Mono", monospace;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+  border: 2px solid;
+  border-color: rgba(255, 255, 255, 0.2666666667);
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical {
+    border-color: rgba(0, 0, 0, 0.2666666667);
+  }
+}
+body .container .cm-s-tactical .CodeMirror-cursor {
+  animation: cursor-blink 400ms both alternate infinite cubic-bezier(1, 0, 0, 1);
+  border-left: 2px solid;
+  border-left-color: #000;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .CodeMirror-cursor {
+    border-left-color: #fff;
+  }
+}
+body .container .cm-s-tactical .CodeMirror-gutters {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(2px);
+          backdrop-filter: blur(2px);
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .CodeMirror-gutters {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+body .container .cm-s-tactical .CodeMirror-linenumber {
+  color: #000;
+  -webkit-backdrop-filter: blur(5px);
+          backdrop-filter: blur(5px);
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .CodeMirror-linenumber {
+    color: #fff;
+  }
+}
+body .container .cm-s-tactical .cm-keyword {
+  color: _;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-keyword {
+    color: #e06c6e;
+  }
+}
+body .container .cm-s-tactical .cm-atom {
+  color: _;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-atom {
+    color: #f589e0;
+  }
+}
+body .container .cm-s-tactical .cm-number {
+  color: _;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-number {
+    color: #f589e0;
+  }
+}
+body .container .cm-s-tactical .cm-def {
+  font-weight: bold;
+}
+body .container .cm-s-tactical .cm-variable {
+  color: #7a9806;
+  font-weight: bold;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-variable {
+    color: #b7eb47;
+  }
+}
+body .container .cm-s-tactical .cm-variable-2 {
+  color: _;
+  font-weight: bold;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-variable-2 {
+    color: #68c2e8;
+  }
+}
+body .container .cm-s-tactical .cm-property {
+  color: #648816;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-property {
+    color: #76eb47;
+  }
+}
+body .container .cm-s-tactical .cm-comment {
+  color: _;
+  font-style: italic;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-comment {
+    color: #dda283;
+  }
+}
+body .container .cm-s-tactical .cm-string {
+  color: #925a0c;
+  font-style: italic;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-string {
+    color: #f4bf75;
+  }
+}
+body .container .cm-s-tactical .cm-string-2 {
+  color: _;
+  font-style: italic;
+  font-weight: bold;
+}
+@media (prefers-color-scheme: dark) {
+  body .container .cm-s-tactical .cm-string-2 {
+    color: #a58bee;
+  }
+}
+body .background {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+}
+body .background canvas#liquid {
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+}/*# sourceMappingURL=style.css.map */

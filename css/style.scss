@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Bowlby+One&display=swap");
+
+@mixin light-dark($property, $light, $dark) {
+  #{$property}: $light;
+  @media (prefers-color-scheme: dark) {
+    #{$property}: $dark;
+  }
+}
+
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: normal;
+  font-style: normal;
+  src: url(/asset/MintMono-Regular.woff) format("woff");
+}
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: bold;
+  font-style: normal;
+  src: url(/asset/MintMono-Bold.woff) format("woff");
+}
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: normal;
+  font-style: italic;
+  src: url(/asset/MintMono-Italic.woff) format("woff");
+}
+@font-face {
+  font-family: "Mint Mono";
+  font-weight: bold;
+  font-style: italic;
+  src: url(/asset/MintMono-BoldItalic.woff) format("woff");
+}
+
+@keyframes cursor-blink {
+  0% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+html {
+  --mode: dark;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  align-items: center;
+  justify-items: center;
+  background-image: linear-gradient(-50deg, hsl(var(--color) 50% var(--lightness)), hsl(calc(var(--color) + 90), 50%, var(--lightness)), hsl(calc(var(--color) + 180), 50%, var(--lightness))),
+    url(/asset/noise.png);
+  background-blend-mode: normal;
+
+  .container {
+    backdrop-filter: blur(5px);
+    padding: 30px;
+    border-radius: 20px;
+    @include light-dark(background-color, #fff3, #0003);
+    border: 2px solid;
+    @include light-dark(border-color, #fff4, #0004);
+    width: 70vw;
+
+    h1 {
+      font-family: "Bowlby One", sans-serif;
+      margin: 0;
+      @include light-dark(color, #fff, #000);
+      @include light-dark(filter, drop-shadow(0px 0px 1px #0003), none);
+      letter-spacing: 2px;
+    }
+
+    hr {
+      border: solid 2px;
+      @include light-dark(border-color, #fff, #000);
+      @include light-dark(filter, drop-shadow(0px 0px 1px #0003), none);
+      border-radius: 9999px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 3em;
+      font-size: 1em;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .cm-s-tactical {
+      font-family: "Mint Mono", monospace;
+      @include light-dark(background, #fff3, #0003);
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+      border: 2px solid;
+      @include light-dark(border-color, #fff4, #0004);
+      .CodeMirror-cursor {
+        animation: cursor-blink 400ms both alternate infinite cubic-bezier(1, 0, 0, 1);
+        border-left: 2px solid;
+        @include light-dark(border-left-color, #000, #fff);
+      }
+      .CodeMirror-gutters {
+        @include light-dark(background, #fff3, #0003);
+        backdrop-filter: blur(2px);
+      }
+      .CodeMirror-linenumber {
+        @include light-dark(color, #000, #fff);
+        backdrop-filter: blur(5px);
+      }
+      .cm- {
+        &keyword {
+          @include light-dark(color, _, #e06c6e);
+        }
+        &atom {
+          @include light-dark(color, _, #f589e0);
+        }
+        &number {
+          @include light-dark(color, _, #f589e0);
+        }
+        &def {
+          font-weight: bold;
+        }
+        &variable {
+          @include light-dark(color, #7a9806, #b7eb47);
+          font-weight: bold;
+        }
+        &variable-2 {
+          @include light-dark(color, _, #68c2e8);
+          font-weight: bold;
+        }
+        &property {
+          @include light-dark(color, #648816, #76eb47);
+        }
+        &comment {
+          @include light-dark(color, _, #dda283);
+          font-style: italic;
+        }
+        &string {
+          @include light-dark(color, #925a0c, #f4bf75);
+          font-style: italic;
+        }
+        &string-2 {
+          @include light-dark(color, _, #a58bee);
+          font-style: italic;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+  .background {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    canvas#liquid {
+      width: 100vw;
+      height: 100vh;
+      isolation: isolate;
+    }
+  }
+}
